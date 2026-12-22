@@ -37,5 +37,5 @@ jobs:
           DOCKERHUB_OWNER: ${{ secrets.GHACTIONSDOCKERHUBNAME }}
         run: |
           cd noobaa-core
-          make noobaa NOOBAA_TAG=quay.io/pskarthik/noobaa-core:${{ github.event.inputs.branch }}-${{ steps.date.outputs.date }}
-          docker push quay.io/pskarthik/noobaa-core:${{ github.event.inputs.branch }}-${{ steps.date.outputs.date }}
+          make noobaa NOOBAA_TAG=quay.io/pskarthik/noobaa-core:${{ github.event.inputs.branch }}-${{ steps.date.outputs.date }}${{ steps.suffix.outputs.suffix }}
+          docker push quay.io/pskarthik/noobaa-core:${{ github.event.inputs.branch }}-${{ steps.date.outputs.date }}${{ steps.suffix.outputs.suffix }}
